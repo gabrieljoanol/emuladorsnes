@@ -1,108 +1,528 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Minha Estação de Jogos</title>
+
     <link rel="stylesheet" href="style.css">
+
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; color: white; font-family: sans-serif; overflow: hidden; }
-        
-        /* Menu inicial por cima do jogo */
-        #menu {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
             background: #111;
+            border-bottom: 2px solid #28a745;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            color: #aaa;
+        }
+
+        .consoles {
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
         }
 
-        .lista { display: flex; gap: 20px; }
-        .btn { 
-            padding: 20px 30px; 
-            background: #28a745; 
-            cursor: pointer; 
-            border-radius: 8px; 
+        .console-btn {
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
             font-weight: bold;
-            border: none;
         }
-        .btn:hover { background: #218838; }
 
-        #game { width: 100vw; height: 100vh; }
+        .console-btn:hover,
+        .console-btn.active {
+            background: #28a745;
+            border-color: #28a745;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .titulo {
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .pesquisa {
+            width: 100%;
+            max-width: 400px;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #171717;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .lista {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #171717;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            color: white;
+            padding: 0;
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #28a745;
+        }
+
+        .card img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: contain;
+            background: #222;
+        }
+
+        .card span {
+            display: block;
+            padding: 14px 8px;
+            font-weight: bold;
+        }
+
+        #gameArea {
+            display: none;
+            width: 100%;
+            padding: 15px;
+            background: #000;
+        }
+
+        #game {
+            width: 100%;
+            height: 75vh;
+        }
+
+        .voltar {
+            background: #28a745;
+            border: none;
+            padding: 12px 22px;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .vazio {
+            color: #aaa;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .lista {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
     </style>
 </head>
+
 <body>
 
-   <div id="menu">
-    <h1>🎮 Escolha seu Jogo</h1>
+<header>
+    <h1>🎮 Minha Estação de Jogos</h1>
+    <p>Escolha seu console e divirta-se!</p>
+</header>
 
-    <div class="lista">
-        <button class="card" onclick="carregar('jogos/Mario.sfc')">
-            <img src="capas/Mario.png" alt="Super Mario World">
-            <span>Super Mario World</span>
-        </button>
+<!-- MENU DE CONSOLES -->
 
-        <button class="card" onclick="carregar('jogos/Umortal3.sfc')">
-            <img src="capas/Umk3.png" alt="Ultimate Mortal Kombat 3">
-            <span>Ultimate Mortal Kombat 3</span>
-        </button>
+<div class="consoles">
 
-        <button class="card" onclick="carregar('jogos/Aladdin.sfc')">
-            <img src="capas/Aladin.png" alt="Aladdin">
-            <span>Aladdin</span>
-        </button>
+    <button class="console-btn active"
+        onclick="selecionarConsole('snes', this)">
+        SNES
+    </button>
 
-        <button class="card" onclick="carregar('jogos/Donkey1.sfc')">
-            <img src="capas/Donkey 1.png" alt="Donkey Kong Country">
-            <span>Donkey Kong Country</span>
-        </button>
+    <button class="console-btn"
+        onclick="selecionarConsole('n64', this)">
+        Nintendo 64
+    </button>
 
-        <button class="card" onclick="carregar('jogos/Donkey2.sfc')">
-            <img src="capas/Donkey2.png" alt="Donkey Kong Country 2">
-            <span>Donkey Kong Country 2</span>
-        </button>
+    <button class="console-btn"
+        onclick="selecionarConsole('gba', this)">
+        Game Boy Advance
+    </button>
 
-        <button class="card" onclick="carregar('jogos/Donkey3.sfc')">
-            <img src="capas/Donkey3.png" alt="Donkey Kong Country 3">
-            <span>Donkey Kong Country 3</span>
-        </button>
-    </div>
+    <button class="console-btn"
+        onclick="selecionarConsole('nes', this)">
+        NES
+    </button>
 
+    <button class="console-btn"
+        onclick="selecionarConsole('gbc', this)">
+        Game Boy Color
+    </button>
+
+    <button class="console-btn"
+        onclick="selecionarConsole('segaMD', this)">
+        Mega Drive
+    </button>
+
+    <button class="console-btn"
+        onclick="selecionarConsole('atari2600', this)">
+        Atari 2600
+    </button>
 
 </div>
 
+<!-- BIBLIOTECA -->
+
+<div class="container" id="biblioteca">
+
+    <h2 class="titulo" id="tituloConsole">
+        Jogos de Super Nintendo
+    </h2>
+
+    <input
+        type="text"
+        class="pesquisa"
+        id="pesquisa"
+        placeholder="🔎 Pesquisar jogo..."
+        oninput="mostrarJogos()"
+    >
+
+    <div class="lista" id="listaJogos"></div>
+
+</div>
+
+<!-- EMULADOR -->
+
+<div id="gameArea">
+
+    <button class="voltar" onclick="voltarMenu()">
+        ← Voltar para biblioteca
+    </button>
 
     <div id="game"></div>
 
-    <script>
-        function carregar(arquivo) {
-            // Esconde o menu
-            document.getElementById('menu').style.display = 'none';
+</div>
 
-            // Configurações do Emulador
-            window.EJS_player = '#game';
-            window.EJS_core = 'snes';
-            window.EJS_gameUrl = arquivo;
-            window.EJS_startOnLoaded = true;
-            
-            // Usando servidor estável
-            window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+<script>
 
-            // Inicia o carregamento
-            if (typeof EJS_api === 'undefined') {
-                var loader = document.createElement('script');
-                loader.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
-                document.body.appendChild(loader);
-            } else {
-                // Se o script já existir, ele tenta reiniciar com o novo arquivo
-                location.reload(); 
-            }
+    // =====================================
+    // CONFIGURAÇÃO DOS JOGOS
+    // =====================================
+
+    const consoles = {
+
+        snes: {
+            nome: "Super Nintendo",
+            jogos: [
+                {
+                    nome: "Super Mario World",
+                    arquivo: "jogos/Mario.sfc",
+                    capa: "capas/Mario.png"
+                },
+                {
+                    nome: "Ultimate Mortal Kombat 3",
+                    arquivo: "jogos/Umortal3.sfc",
+                    capa: "capas/Umk3.png"
+                },
+                {
+                    nome: "Aladdin",
+                    arquivo: "jogos/Aladdin.sfc",
+                    capa: "capas/Aladin.png"
+                },
+                {
+                    nome: "Donkey Kong Country",
+                    arquivo: "jogos/Donkey1.sfc",
+                    capa: "capas/Donkey 1.png"
+                },
+                {
+                    nome: "Donkey Kong Country 2",
+                    arquivo: "jogos/Donkey2.sfc",
+                    capa: "capas/Donkey2.png"
+                },
+                {
+                    nome: "Donkey Kong Country 3",
+                    arquivo: "jogos/Donkey3.sfc",
+                    capa: "capas/Donkey3.png"
+                },
+                {
+                    nome: "Pokemon",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/Pokemon.png"
+                }
+            ]
+        },
+
+        n64: {
+            nome: "Nintendo 64",
+            jogos: [
+                {
+                    nome: "Super Mario 64",
+                    arquivo: "jogos/n64/Mario64.z64",
+                    capa: "capas/n64/Mario64.png"
+                },
+                {
+                    nome: "Mario Kart 64",
+                    arquivo: "jogos/n64/MarioKart64.z64",
+                    capa: "capas/n64/MarioKart64.png"
+                },
+                {
+                    nome: "The Legend of Zelda Ocarina of Time",
+                    arquivo: "jogos/n64/Zelda.z64",
+                    capa: "capas/n64/Zelda.png"
+                }
+            ]
+        },
+
+        gba: {
+            nome: "Game Boy Advance",
+            jogos: [
+                {
+                    nome: "Pokemon Fire Red",
+                    arquivo: "jogos/gba/FireRed.gba",
+                    capa: "capas/gba/FireRed.png"
+                },
+                {
+                    nome: "Pokemon Emerald",
+                    arquivo: "jogos/gba/Emerald.gba",
+                    capa: "capas/gba/Emerald.png"
+                },
+                {
+                    nome: "Super Mario Advance",
+                    arquivo: "jogos/gba/MarioAdvance.gba",
+                    capa: "capas/gba/MarioAdvance.png"
+                }
+            ]
+        },
+
+        nes: {
+            nome: "Nintendo NES",
+            jogos: [
+                {
+                    nome: "Super Mario Bros",
+                    arquivo: "jogos/nes/Mario.nes",
+                    capa: "capas/nes/Mario.png"
+                },
+                {
+                    nome: "Contra",
+                    arquivo: "jogos/nes/Contra.nes",
+                    capa: "capas/nes/Contra.png"
+                }
+            ]
+        },
+
+        gbc: {
+            nome: "Game Boy Color",
+            jogos: [
+                {
+                    nome: "Pokemon Crystal",
+                    arquivo: "jogos/gbc/Crystal.gbc",
+                    capa: "capas/gbc/Crystal.png"
+                },
+                {
+                    nome: "Pokemon Gold",
+                    arquivo: "jogos/gbc/Gold.gbc",
+                    capa: "capas/gbc/Gold.png"
+                }
+            ]
+        },
+
+        segaMD: {
+            nome: "Mega Drive",
+            jogos: [
+                {
+                    nome: "Sonic The Hedgehog",
+                    arquivo: "jogos/megadrive/Sonic.md",
+                    capa: "capas/megadrive/Sonic.png"
+                },
+                {
+                    nome: "Streets of Rage 2",
+                    arquivo: "jogos/megadrive/StreetsOfRage2.md",
+                    capa: "capas/megadrive/StreetsOfRage2.png"
+                }
+            ]
+        },
+
+        atari2600: {
+            nome: "Atari 2600",
+            jogos: [
+                {
+                    nome: "Pac-Man",
+                    arquivo: "jogos/atari/Pacman.a26",
+                    capa: "capas/atari/Pacman.png"
+                },
+                {
+                    nome: "Space Invaders",
+                    arquivo: "jogos/atari/SpaceInvaders.a26",
+                    capa: "capas/atari/SpaceInvaders.png"
+                }
+            ]
         }
-    </script>
+
+    };
+
+    // =====================================
+    // CONTROLE DA BIBLIOTECA
+    // =====================================
+
+    let consoleAtual = "snes";
+    let carregando = false;
+
+    function selecionarConsole(consoleId, botao) {
+
+        if (carregando) return;
+
+        consoleAtual = consoleId;
+
+        document.querySelectorAll(".console-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+        botao.classList.add("active");
+
+        document.getElementById("tituloConsole").innerText =
+            "Jogos de " + consoles[consoleId].nome;
+
+        document.getElementById("pesquisa").value = "";
+
+        mostrarJogos();
+    }
+
+    function mostrarJogos() {
+
+        const lista = document.getElementById("listaJogos");
+        const busca = document.getElementById("pesquisa")
+            .value.toLowerCase();
+
+        lista.innerHTML = "";
+
+        const jogos = consoles[consoleAtual].jogos.filter(jogo =>
+            jogo.nome.toLowerCase().includes(busca)
+        );
+
+        if (jogos.length === 0) {
+            lista.innerHTML =
+                '<p class="vazio">Nenhum jogo encontrado.</p>';
+            return;
+        }
+
+        jogos.forEach(jogo => {
+
+            const card = document.createElement("button");
+            card.className = "card";
+            card.type = "button";
+
+            const img = document.createElement("img");
+            img.src = jogo.capa;
+            img.alt = jogo.nome;
+            img.loading = "lazy";
+
+            img.onerror = () => {
+                img.alt = "Capa não encontrada";
+                img.removeAttribute("src");
+            };
+
+            const nome = document.createElement("span");
+            nome.textContent = jogo.nome;
+
+            card.appendChild(img);
+            card.appendChild(nome);
+
+            card.onclick = () => carregar(jogo);
+
+            lista.appendChild(card);
+
+        });
+
+    }
+
+    // =====================================
+    // CARREGAR EMULADOR
+    // =====================================
+
+    function carregar(jogo) {
+
+        if (carregando) return;
+        carregando = true;
+
+        document.getElementById("biblioteca").style.display = "none";
+        document.querySelector(".consoles").style.display = "none";
+        document.getElementById("gameArea").style.display = "block";
+
+        document.getElementById("game").innerHTML = "";
+
+        window.EJS_player = "#game";
+        window.EJS_core = consoleAtual;
+        window.EJS_gameUrl = jogo.arquivo;
+        window.EJS_gameName = jogo.nome;
+        window.EJS_startOnLoaded = true;
+
+        window.EJS_pathtodata =
+            "https://cdn.emulatorjs.org/stable/data/";
+
+        const loader = document.createElement("script");
+
+        loader.src = window.EJS_pathtodata + "loader.js";
+
+        loader.onload = () => {
+            carregando = false;
+        };
+
+        loader.onerror = () => {
+            carregando = false;
+            alert("Erro ao carregar o emulador. Verifique sua conexão.");
+        };
+
+        document.body.appendChild(loader);
+
+    }
+
+    // =====================================
+    // VOLTAR PARA A BIBLIOTECA
+    // =====================================
+
+    function voltarMenu() {
+
+        location.reload();
+
+    }
+
+    // INICIAR BIBLIOTECA
+
+    mostrarJogos();
+
+</script>
 
 </body>
-
 </html>
