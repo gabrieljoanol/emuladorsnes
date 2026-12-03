@@ -153,6 +153,45 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
+
+        footer {
+    background: #111;
+    border-top: 2px solid #28a745;
+    padding: 35px 20px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer-consoles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.footer-consoles span {
+    color: #ccc;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #292929;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
     </style>
 </head>
 
@@ -380,8 +419,8 @@
             jogos: [
                 {
                     nome: "Pac-Man",
-                    arquivo: "jogos/atari/Pacman.a26",
-                    capa: "capas/atari/Pacman.png"
+                    arquivo: "jogos/atari/Pac-Man.a26",
+                    capa: "capas/atari/Pac-man.png"
                 },
                 {
                     nome: "Space Invaders",
@@ -523,6 +562,33 @@
     mostrarJogos();
 
 </script>
+
+
+<footer>
+    <h2>🎮 Minha Estação de Jogos</h2>
+
+    <p>Sua nostalgia começa aqui.</p>
+
+    <div class="footer-consoles">
+        <span>Super Nintendo</span>
+        <span>Nintendo 64</span>
+        <span>Game Boy Advance</span>
+        <span>NES</span>
+        <span>Game Boy Color</span>
+        <span>Mega Drive</span>
+        <span>Atari 2600</span>
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 Minha Estação de Jogos.
+            Todos os direitos reservados.
+        </p>
+
+        <p>Desenvolvido por full tech house para os amantes de jogos clássicos.</p>
+    </div>
+</footer>
+
 
 </body>
 </html>
