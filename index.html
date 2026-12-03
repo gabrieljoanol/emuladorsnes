@@ -72,17 +72,6 @@
             font-size: 23px;
         }
 
-        .pesquisa {
-            width: 100%;
-            max-width: 400px;
-            padding: 13px;
-            border-radius: 8px;
-            border: 1px solid #444;
-            background: #171717;
-            color: white;
-            margin-bottom: 25px;
-        }
-
         .lista {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -251,14 +240,6 @@ footer p {
         Jogos de Super Nintendo
     </h2>
 
-    <input
-        type="text"
-        class="pesquisa"
-        id="pesquisa"
-        placeholder="🔎 Pesquisar jogo..."
-        oninput="mostrarJogos()"
-    >
-
     <div class="lista" id="listaJogos"></div>
 
 </div>
@@ -294,42 +275,87 @@ footer p {
                 {
                     nome: "Ultimate Mortal Kombat 3",
                     arquivo: "jogos/Umortal3.sfc",
-                    capa: "capas/Umk3.png"
+                    capa: "capas/snes/ultimatemortalkombat3.png"
                 },
                 {
                     nome: "Aladdin",
                     arquivo: "jogos/Aladdin.sfc",
-                    capa: "capas/Aladin.png"
+                    capa: "capas/snes/aladdin.png"
                 },
                 {
                     nome: "Donkey Kong Country",
                     arquivo: "jogos/Donkey1.sfc",
-                    capa: "capas/Donkey 1.png"
+                    capa: "capas/snes/donkeykongcountry.png"
                 },
                 {
                     nome: "Donkey Kong Country 2",
                     arquivo: "jogos/Donkey2.sfc",
-                    capa: "capas/Donkey2.png"
+                    capa: "capas/snes/donkeykongcountry2.png"
                 },
                 {
                     nome: "Donkey Kong Country 3",
                     arquivo: "jogos/Donkey3.sfc",
-                    capa: "capas/Donkey3.png"
+                    capa: "capas/snes/donkeykongcountry3.png"
                 },
                 {
-                    nome: "Biker Mice from Mars",
+                    nome: "Boogerman",
                     arquivo: "jogos/Pokemon.smc",
-                    capa: "capas/snes/bikermicefrom mars.png"
+                    capa: "capas/snes/boogerman.png"
                 },
                 {
-                    nome: "Biker Mice from Mars",
+                    nome: "Final Fantasy IV",
                     arquivo: "jogos/Pokemon.smc",
-                    capa: "capas/snes/bikermicefrom mars.png"
+                    capa: "capas/snes/finalfantasyIv.png"
                 },
                  {
-                    nome: "Biker Mice from Mars",
+                    nome: "Final Fantasy VI",
                     arquivo: "jogos/Pokemon.smc",
-                    capa: "capas/snes/bikermicefrom mars.png"
+                    capa: "capas/snes/finalfantasyVi.png"
+                },
+                 {
+                    nome: "Mega Man X",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/megamanX.png"
+                },
+                 {
+                    nome: "Mortal Kombat II",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/mortalkombatII.png"
+                },
+                 {
+                    nome: "Street Fighter II Turbo",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/streetfighterIIturbo.png"
+                },
+                  {
+                    nome: "Super BombermanSS",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/superbomberman.png"
+                },
+                  {
+                    nome: "Super Bomberman 5",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/superbomberman5.png"
+                },
+                  {
+                    nome: "SSuper Mario All-Stars",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/supermarioallstars.png"
+                },
+                  {
+                    nome: "Super Mario Kart",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/supermariokart.png"
+                },
+                  {
+                    nome: "Super Mario World 2 ",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/supermarioworld2.png"
+                },
+                  {
+                    nome: "Biker Mice from Mars ",
+                    arquivo: "jogos/Pokemon.smc",
+                    capa: "capas/snes/bikermicefrommars.png"
                 },
             ]
         },
@@ -463,7 +489,6 @@ footer p {
         document.getElementById("tituloConsole").innerText =
             "Jogos de " + consoles[consoleId].nome;
 
-        document.getElementById("pesquisa").value = "";
 
         mostrarJogos();
     }
@@ -471,18 +496,13 @@ footer p {
     function mostrarJogos() {
 
         const lista = document.getElementById("listaJogos");
-        const busca = document.getElementById("pesquisa")
-            .value.toLowerCase();
-
         lista.innerHTML = "";
 
-        const jogos = consoles[consoleAtual].jogos.filter(jogo =>
-            jogo.nome.toLowerCase().includes(busca)
-        );
+        const jogos = consoles[consoleAtual].jogos;
 
         if (jogos.length === 0) {
             lista.innerHTML =
-                '<p class="vazio">Nenhum jogo encontrado.</p>';
+                '<p class="vazio">Nenhum jogo disponível.</p>';
             return;
         }
 
@@ -496,6 +516,7 @@ footer p {
             img.src = jogo.capa;
             img.alt = jogo.nome;
             img.loading = "lazy";
+            img.decoding = "async";
 
             img.onerror = () => {
                 img.alt = "Capa não encontrada";
@@ -511,9 +532,7 @@ footer p {
             card.onclick = () => carregar(jogo);
 
             lista.appendChild(card);
-
         });
-
     }
 
     // =====================================
@@ -602,3 +621,4 @@ footer p {
 
 </body>
 </html>
+
